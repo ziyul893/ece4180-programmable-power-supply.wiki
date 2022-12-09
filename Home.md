@@ -37,7 +37,7 @@ A software deboucned button (via PinDetect) is used as a human interface to allo
 The below information has been edited to reflect our backup project, but schematics and PCB layouts for the original PCB were left in place.
 
 ## Background
-![USBPDHistory](USBPDHistory.png)
+![USBPDHistory](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/USBPDHistory.png)
 
 When USB was first introduced, it was intended to be a general-purpose data bus. Power delivery was not seriously considered in USB's original conception.
 USB revisions prior to and including USB 2.0 were able to deliver 500mA @ 5V for connected devices (2.5W). This is enough power to power a mouse or keyboard, but not enough power to charge batteries.
@@ -78,11 +78,11 @@ with support for Extended Power Range (EPR) voltages, which range from 20V to 48
 * Jumper Wires 
 
 ## PCB Schematic and Layout
-![schematic break out board](Schematic_ECE4180_USBPD_2022-12-09.svg)
-![pcbrender](PCB_PCB_ECE4180_USBPD_2022-12-09.svg)
+![schematic break out board](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/Schematic_ECE4180_USBPD_2022-12-09.svg)
+![pcbrender](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/PCB_PCB_ECE4180_USBPD_2022-12-09.svg)
 
 ## How It Works
-![ProtocolShot](ProtocolAnalyzer.png)
+![ProtocolShot](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/ProtocolAnalyzer.png)
 
 With USB-PD, the source, sink, and cable (if E-marked) will communicate with each other to determine the maximum power transfer supported by all three. Each member of this group can query any other member for their capabilities.
 Shown above is the output of a protocol analyzer connected to the USB-C CC (Channel Configuration) lines on our project as we switch through the supported voltages. Here you can clearly see the handshake and negotiation process:
