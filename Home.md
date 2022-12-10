@@ -2,7 +2,7 @@
 
 **Team members: Eric Shi, Ziyu Liu, Tomas Gowens**
 
-**Geogia Tech**
+**Georgia Institute of Technology**
 
 **Watch the Demo:**
 https://www.youtube.com/watch?v=Ixi4_sykFqE
@@ -12,8 +12,7 @@ https://www.youtube.com/watch?v=Ixi4_sykFqE
 * [Background](#background)
 * [Repo Navigatation](#repo-navigation)
 * [Parts List](#parts-list)
-* [Schematic](#shcematic)
-* [PCB Layout](#pcb-layout)
+* [PCB Schematic and Layout](#shcematic)
 * [Connection Guide](#connection-guide)
 * [Source Code](#source-code)
 * [Future Work](#future-work)
@@ -36,6 +35,7 @@ A software deboucned button (via PinDetect) is used as a human interface to allo
 **UPDATE: Tightened COVID policy in China has delayed the shipment of our PCB. We have since assembled a project with identical functionality using off-the-shelf parts on a breadboard as a contingency plan.
 The below information has been edited to reflect our backup project, but schematics and PCB layouts for the original PCB were left in place.
 
+
 ## Background
 ![USBPDHistory](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/USBPDHistory.png)
 
@@ -54,33 +54,6 @@ These lines allow a power source, power sink, and the interconnecting cable to c
 was introduced: USB-PD 2.0. USB-PD allows power sources and sinks to negotiate voltages with each other, supporting up to 20V @ 5A (100W) with a supported cable. In 2021, an updated version of this standard, USB-PD 3.1, was released
 with support for Extended Power Range (EPR) voltages, which range from 20V to 48V, still at 5A, for a maximum theoretical power delivery capacity of 240W.
 
-## Repo Navigation
-[4DGL-uLCD-SE](4DGL-uLCD-SE), [INA260](INA260), [mbed](mbed) are three library folders that include required API for this project. 
-
-[main.cpp](main.cpp) contains the main logic of controlling the mini power supply using mbed command.
-
-[Schematic](Schematic_ECE4180_USBPD_2022-12-01.svg) shows the layout of the project's customized break out board. 
-
-## Parts List 
-* Mbed LPC1768
-* LC Display: uLCD-144G2
-* INA260 Current Sensor 
-* PD Trigger 
-* 1 1000uF and 1 1uF Capacitor
-* 3 Diodes
-* 3 Relays 
-* 2 Sparkfun Power MOSFET Breakout 
-* 1 Push Button
-* 1 NPN BJT (BC547)
-* Resistors 
-* External Load Power Resistor
-* Type-C Cable 
-* Jumper Wires 
-
-## PCB Schematic and Layout
-![schematic break out board](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/Schematic_ECE4180_USBPD_2022-12-09.svg)
-![pcbrender](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/PCB_PCB_ECE4180_USBPD_2022-12-09.svg)
-
 ## How It Works
 ![ProtocolShot](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/ProtocolAnalyzer.png)
 
@@ -93,6 +66,42 @@ source sends a PS_RDY (Power Supply Ready) message to the sink, which signals to
 
 This process repeats each time the sink changes its requested voltage.
 
+## Repo Navigation
+[4DGL-uLCD-SE](4DGL-uLCD-SE), [INA260](INA260), [mbed](mbed) are three library folders that include required API for this project. 
+
+[main.cpp](main.cpp) contains the main logic of controlling the mini power supply using mbed command.
+
+[Schematic](Schematic_ECE4180_USBPD_2022-12-01.svg) shows the layout of the project's customized break out board. 
+
+## Parts List 
+* [Mbed LPC1768](https://www.nxp.com/products/processors-and-microcontrollers/arm-microcontrollers/general-purpose-mcus/lpc1700-arm-cortex-m3/arm-mbed-lpc1768-board:OM11043)
+* [LC Display: uLCD-144G2](https://4dsystems.com.au/ulcd-144-g2)
+* [INA260 Current Sensor](https://www.ti.com/product/INA260)
+* PD Trigger 
+* 1 1000uF and 1 1uF Capacitor
+* 3 Diodes
+* 3 Relays 
+* [2 Sparkfun Power MOSFET Breakout ](https://www.sparkfun.com/products/12959)
+* 1 Push Button
+* 1 NPN BJT (BC547)
+* Resistors 
+* External Load Power Resistor
+* Type-C Cable 
+* Jumper Wires 
+
+## PCB Schematic and Layout
+![schematic break out board](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/Schematic_ECE4180_USBPD_2022-12-09.svg)
+![pcbrender](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/PCB_PCB_ECE4180_USBPD_2022-12-09.svg)
+
+## Connection Guide 
+This is the block diagram of our project:
+![wiring](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/wiring.png)
+This is how the actual build up looks like:
+![breadboard](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/breadboard-wiring.jpg)
+
+The block diagram and the breadbaoard design should have the same functionality, except, the block diagram is built by out-of-shelf components. The mean components are mbed (I/O interface), uLCD (display), INA260(current sensor), and PD trigger (pull voltage request). Power MOSFET, relay, capacitors, diodes, resistors were used to regulate the voltage and drive the circuit. The connection of the them can refer to the data sheet of the listed components. For the specific connection of relay and mosfet, referring to the [mbed driver webpage](https://os.mbed.com/users/4180_1/notebook/relays1/) could be helpful. 
+
+This project include both PCB design and the available component inbtegration due to the delay of PCB shippping. We also included the PCB design schematic in this repository and you can use it as another connection guide. Once the new version become avaliable, we may upload the new picture and demo. 
 ## Source Code
 ```
 #include "mbed.h"
@@ -259,4 +268,5 @@ int main() {
 ```
 ## Future Work
 Our power supply currently only supports 5, 9, 12, 15, 20V Fixed PDO output. In the future we plan to implement support for USB-PD PPS (Programmable Power Supply), which would allow us to output from 3.3V to 21V with 200mV resolution.
+
 This would also enable us to perform output current regulation from 0A to 5A with 50mA resolution. In this case, we would most likely replace the button with a Rotary Pulse Generator (RPG) or linear potentiometer to allow fine adjustments.
