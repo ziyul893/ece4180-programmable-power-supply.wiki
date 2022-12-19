@@ -21,6 +21,7 @@ https://www.youtube.com/watch?v=Ixi4_sykFqE
 Our project is inspired from the lab bench power supplies available in Electrical Engineering Labratories: it's nice to be able to produce any desired voltage on-demand. This greatly speeds up the testing and debugging of circuits. As college students with modern laptops, all of the team members already carry around efficient USB-C PD chargers that have extremely high power densities. Why not tap into this to build a portable "benchtop" power supply?
 
 Our goal was to create a mini "benchtop-style" power supply that offloads the voltage and current regulation to a USB Power Delivery compliant AC-DC adapter. This allows our power supply unit to be compact and efficient, allowing it to be very portable. Here is a picture of traditional power supply. 
+
 ![Power Supply](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/power-supply.png)
 
 To achieve the goal, we have created a custom PCB to implement our project. 
@@ -38,7 +39,7 @@ The below information has been edited to reflect our backup project, but schemat
 
 
 ## Background
-![USBPDHistory](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/USBPDHistory.png)
+![USBPDHistory](https://github.com/zxl893/ece4180-programmable-power-supply/blob/master/USBPDHistory.png )
 
 When USB was first introduced, it was intended to be a general-purpose data bus. Power delivery was not seriously considered in USB's original conception.
 USB revisions prior to and including USB 2.0 were able to deliver 500mA @ 5V for connected devices (2.5W). This is enough power to power a mouse or keyboard, but not enough power to charge batteries.
